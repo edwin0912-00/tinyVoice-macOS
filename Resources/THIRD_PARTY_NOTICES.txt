@@ -1,0 +1,15 @@
+tinyVoice includes the following third-party components:
+
+FluidAudio
+Copyright FluidInference contributors
+Licensed under the Apache License 2.0.
+https://github.com/FluidInference/FluidAudio
+
+Parakeet TDT 0.6B v3 Core ML model weights
+Derived from NVIDIA Parakeet TDT 0.6B v3 and distributed under CC BY 4.0.
+https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml
+
+WhisperKit
+Copyright Argmax, Inc.
+Licensed under the MIT License.
+https://github.com/argmaxinc/WhisperKit

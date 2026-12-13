@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tinyVoice Overlay Preview</title>
+  <link rel="stylesheet" href="./overlay-preview.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>tinyVoice Overlay Styles</h1>
+        <p>Seven local canvas signatures sharing the same renderer core. The original four preserve the pinned browser formulas; the three new concepts add genuinely different optics, flow, and membrane behavior.</p>
+      </div>
+      <div class="segmented">
+        <button class="active" data-overlay-mode="listening">Listening</button>
+        <button data-overlay-mode="processing">Processing</button>
+      </div>
+    </header>
+
+    <section class="cards">
+      <article class="card">
+        <div class="preview">
+          <span class="tag recommended">DEFAULT</span>
+          <canvas data-overlay-style="liquid_shadow"></canvas>
+        </div>
+        <div class="body">
+          <div class="title-row"><span class="letter">A</span><h2>Liquid Shadow</h2></div>
+          <p>The notch's own shadow pooling under the island, rippling with the voice; three slow drops below it.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="preview">
+          <span class="tag">MARK</span>
+          <canvas data-overlay-style="tide_mark"></canvas>
+        </div>
+        <div class="body">
+          <div class="title-row"><span class="letter">B</span><h2>Tide Mark</h2></div>
+          <p>A soft bar under the island that grows with the voice, and a fainter mark where the tide last reached.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="preview">
+          <span class="tag">ELEMENTS</span>
+          <canvas data-overlay-style="elements"></canvas>
+        </div>
+        <div class="body">
+          <div class="title-row"><span class="letter">C</span><h2>Elements</h2></div>
+          <p>A glow and a texture chosen separately in Appearance. Shown here with the owner's pick: the seam and no texture.</p>
+        </div>
+      </article>
+    </section>
+
+    <div class="legend">
+      <span class="pulse-dot"></span>
+      <span>Shared contracts: 16 quantized levels, 180 ms expo-out entry, 140 ms expo-in exit, 22% nonlinear edge fade, and 8-sample transition history.</span>
+    </div>
+  </main>
+
+  <script src="./overlay-core.js"></script>
+  <script>
+    window.OverlayCore.createPreviewDashboard(document);
+  </script>
+</body>
+</html>

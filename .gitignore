@@ -1,0 +1,13 @@
+.build/
+dist/
+.DS_Store
+*.wav
+*.dmg
+*.pkg
+*.app
+*.xcuserstate
+DerivedData/
+.env
+.env.*
+*.key
+*.p12

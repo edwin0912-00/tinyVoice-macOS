@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhisperType Overlay Runtime</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    body {
+      color: white;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    }
+
+    .overlay-root {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+    }
+
+    .message {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 7px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 550;
+      letter-spacing: 0;
+      color: rgba(255,255,255,.76);
+      text-shadow: 0 1px 8px rgba(0,0,0,.32);
+      opacity: 0;
+      transition: opacity 120ms linear;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay-root" data-overlay-root>
+    <canvas data-overlay-canvas></canvas>
+    <div class="message" data-overlay-message></div>
+  </div>
+  <script src="./overlay-core.js"></script>
+  <script>
+    window.__overlayRuntime = window.OverlayCore.createRuntimeRenderer(
+      document.querySelector('[data-overlay-root]')
+    );
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.overlayReady) {
+      window.webkit.messageHandlers.overlayReady.postMessage({ type: 'ready' });
+    }
+  </script>
+</body>
+</html>
