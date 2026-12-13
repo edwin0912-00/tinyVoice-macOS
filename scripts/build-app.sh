@@ -34,4 +34,7 @@ while IFS= read -r -d '' resource; do
 done < <(find "$ROOT/Resources" -mindepth 1 -maxdepth 1 ! -name Info.plist -print0)
 
 chmod +x "$CONTENTS/MacOS/AEDWhisper"
-printf 'Created unsigned app bundle: %s\n' "$OUT"
+# Seal the assembled resources after copying the executable and framework.
+codesign --force --sign - --timestamp=none "$OUT"
+codesign --verify --deep --strict "$OUT"
+printf 'Created locally signed app bundle (ad hoc): %s\n' "$OUT"

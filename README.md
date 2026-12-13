@@ -1,23 +1,50 @@
 # tinyVoice
 
-A native macOS menu bar app for hold-to-dictate, meeting notes, and notch-aware recording feedback. The app keeps the cursor in the current text field while dictation is processed.
+Say a project name in Ukrainian. Spell it once in English. Next time you dictate, **Caravela** lands in the sentence with the comma still in place.
 
-![Synthetic tinyVoice recording overlay demo](demo/overlay-runtime.gif)
+[Watch the 24-second demo](demo/story.mp4) · [Run the example](docs/Measurements.md) · [Build for macOS](#build-a-local-app-bundle) · [Update status](docs/Distribution.md)
 
-*This demo uses generated text and synthetic animation input. It contains no recording.*
+![A corrected project name carries into a second dictation, then a meeting search finds the Friday handoff](demo/story.gif)
 
-[Build](#build-a-local-app-bundle) · [Overlay demos](#run-the-overlay-demos) · [Component notices](Notices) · [Little helpers](https://github.com/edwin0912-00/little-helpers)
+*Animated replay of two selected Parakeet transcripts from synthetic speech and a sample meeting. The timing figures come from separate measurements.*
 
-## Features
+**Source build for macOS 14+.** There is no public installer yet. Automatic updates are inactive in this snapshot.
 
-- Hold a configurable hotkey to record a dictation and paste the result into the focused app.
-- Show recording and processing states around a MacBook notch, or at the top centre of a display without a notch.
-- Record separate microphone and system-audio lanes for meetings, then create speaker-grouped notes, search, tasks, and exports.
-- Apply a local glossary and optional text correction. The optional ElevenLabs path can send audio off-device; selected Claude, Codex, or other service-backed correction and assistant paths can send transcript text.
+## Teach a spelling once
 
-![Synthetic comparison of the overlay styles](demo/overlay-styles.gif)
+1. Select **Learning glossary**. Hold your dictation shortcut while speaking, then release it. FluidAudio runs Parakeet TDT v3 locally through Core ML.
+2. In the field where the text landed, change `каравелу` to `Caravela`. Press **⌃⌥F** (Learn from my fix). Accessibility permission lets tinyVoice read the edited field.
+3. Dictate a different sentence. The recognizer returned “Відкрий каравелу, а потім збережи документ.” The glossary produced **“Відкрий Caravela, а потім збережи документ.”**
 
-*The styles demo uses the standalone preview page and synthetic audio-level animation.*
+[PasteCorrectionLearner](Sources/WhisperType/PasteCorrectionLearner.swift) compares the words before and after the edit. A single word can become one or two words. One explicit fix is enough. Background suggestions go through a separate review process.
+
+[TermFixer](Sources/WhisperType/TermFixer.swift) checks protected words first, then exact aliases, then phonetic matches. A phonetic key shorter than six characters gets no fuzzy match. Longer keys allow one edit, or two from eight characters, with a narrow exception for inflected names. This step runs on the Mac without a language model.
+
+## Where the time goes
+
+| Measurement | Median | 95th percentile |
+| --- | ---: | ---: |
+| Key release to paste command, 62 clips up to 5 seconds | **242.5 ms** | 487 ms |
+| Same interval, all 315 matched dictations | 360 ms | 768 ms |
+| Glossary alone, 2,000 runs of the second sentence | **53 µs** | 68.6 µs |
+
+The first two rows end when macOS receives the paste command. They do not measure when the destination draws the text or whether every word was correct. [Measurement method and runnable Swift examples](docs/Measurements.md).
+
+## Where the comma comes from
+
+The recognizer supplied the comma in the example. The glossary replaces the word and keeps the punctuation. Pressing ⌃⌥F after changing only a comma creates no word alias.
+
+For a recurring preference such as a comma before *що*, [StyleRules](Sources/WhisperType/StyleRules.swift) compares raw and corrected sentences. It keeps up to 25 recent pairs of at least 20 characters with equal word counts and at most 10% changed words. After eight qualifying examples, the [teacher](Sources/WhisperType/GlossaryTeacher.swift) can ask a model to distill writing rules. **Quick model** and **Full model** can use those rules. The glossary path skips that extra model call.
+
+## Who promised the Friday build?
+
+![Native meeting transcript cells rendered with three sample turns](demo/meeting.png)
+
+tinyVoice captures microphone and system audio separately. Optional [speaker separation](Sources/WhisperType/MeetingDiarizer.swift) groups turns by voice. “Speaker 1” is a label, not a verified identity. Search the transcript, check the timestamp, edit a line or turn the discussion into notes and tasks.
+
+In [tinyBrain](https://github.com/edwin0912-00/tinyBrain-macOS#find-a-promise-from-a-call), choose **Синхронізувати tinyVoice** and search for `Caravela`. The match includes the question at 00:12 and the reply at **00:17**. The two apps share local files directly. No export or agent is needed. [How selected notes could reach an MCP agent](https://github.com/edwin0912-00/tinyBrain-macOS#agent-access-and-semantic-search).
+
+For meeting assistance, choose a local model through Ollama or configure a CLI such as Claude Code or Codex. A service-backed CLI can send transcript text off the Mac. Check the provider before recording a private conversation.
 
 ## Requirements
 
@@ -27,21 +54,15 @@ A native macOS menu bar app for hold-to-dictate, meeting notes, and notch-aware 
 
 ## Build a local app bundle
 
-The package pins Swift dependencies in `Package.resolved`. Resolving them may contact their upstream repositories. The script below builds and assembles a local `.app`; it does not install or launch it. It does not fetch speech models or produce a signed/notarized release.
+From a checkout with the Xcode command line tools installed, run
 
 ```sh
-swift package resolve
-./scripts/build-app.sh /path/to/new/tinyVoice.app
+./scripts/build-app.sh
 ```
 
-The output path must not already exist. For a build without dependency resolution, first make sure the pinned packages are already present locally, then run:
+The script resolves Swift dependencies, builds the executable and seals `dist/tinyVoice.app` with an ad hoc signature. Choose a new output path if the destination exists. It does not launch or install the app. Speech models download separately. The app shares its identifier and storage with earlier versions, so test in a separate macOS account if you have an existing library.
 
-```sh
-swift build -c release --disable-automatic-resolution
-./scripts/build-app.sh /path/to/new/tinyVoice.app
-```
-
-`AEDWhisper` remains the Swift package executable and bundle identifier `com.aed.whisper` remains the app's identifier for compatibility. The generated app bundle is unsigned and unnotarized. Do not treat it as a release installer.
+[What passed in the isolated packaging and Sparkle tests](docs/Distribution.md) · [Overlay animation](demo/overlay-runtime.gif) · [Style comparison](demo/overlay-styles.gif)
 
 ## Run the overlay demos
 
@@ -56,7 +77,7 @@ Static frames: [runtime](demo/overlay-runtime.png) · [style comparison](demo/ov
 
 ## Data and network behavior
 
-This source snapshot contains no recordings, meeting segments, transcripts, or customer documents. A running app creates its own local recording and meeting data when used. Review the app's selected transcription, correction, and meeting providers before entering private conversations. Local providers stay on-device; service-backed providers can send audio or transcript text to their respective services. The app's Info.plist retains its configured Sparkle update feed, so Sparkle may check that feed when the app is launched.
+This source snapshot contains no recordings, meeting segments, transcripts, or customer documents. A running app creates its own local recording and meeting data when used. Review the app's selected transcription, correction, and meeting providers before entering private conversations. Local providers stay on-device; service-backed providers can send audio or transcript text to their respective services. Sparkle stays inactive without a configured public key.
 
 The app's default transcription backend uses FluidAudio/Parakeet. Its Parakeet model is not bundled and can be downloaded by the app at runtime. Other WhisperKit model choices can also download model files at runtime. This source snapshot does not install, start, or run the app or any ASR model.
 
