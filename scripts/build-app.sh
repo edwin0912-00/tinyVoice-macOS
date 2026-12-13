@@ -33,6 +33,7 @@ while IFS= read -r -d '' resource; do
     cp -R "$resource" "$CONTENTS/Resources/"
 done < <(find "$ROOT/Resources" -mindepth 1 -maxdepth 1 ! -name Info.plist -print0)
 
+cp -R "$ROOT/Notices" "$CONTENTS/Resources/"
 chmod +x "$CONTENTS/MacOS/AEDWhisper"
 # Seal the assembled resources after copying the executable and framework.
 codesign --force --sign - --timestamp=none "$OUT"

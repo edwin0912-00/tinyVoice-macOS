@@ -44,6 +44,8 @@ For a recurring preference such as a comma before *що*, [StyleRules](Sources/W
 
 ![Native meeting transcript cells rendered with three sample turns](demo/meeting.png)
 
+*Three sample turns rendered with the native transcript cells. No meeting was recorded for this image.*
+
 tinyVoice captures microphone and system audio separately. Optional [speaker separation](Sources/WhisperType/MeetingDiarizer.swift) groups turns by voice. “Speaker 1” is a label, not a verified identity. Search the transcript, check the timestamp, edit a line or turn the discussion into notes and tasks.
 
 In [tinyBrain](https://github.com/edwin0912-00/tinyBrain-macOS#find-a-promise-from-a-call), choose **Синхронізувати tinyVoice** and search for `Caravela`. The match includes the question at 00:12 and the reply at **00:17**. The two apps share local files directly. No export or agent is needed. [How selected notes could reach an MCP agent](https://github.com/edwin0912-00/tinyBrain-macOS#agent-access-and-semantic-search).
@@ -83,15 +85,15 @@ Static frames: [runtime](demo/overlay-runtime.png) · [style comparison](demo/ov
 
 This source snapshot contains no recordings, meeting segments, transcripts, or customer documents. A running app creates its own local recording and meeting data when used. Review the app's selected transcription, correction, and meeting providers before entering private conversations. Local providers stay on-device; service-backed providers can send audio or transcript text to their respective services. Sparkle stays inactive without a configured public key.
 
-The app's default transcription backend uses FluidAudio/Parakeet. Its Parakeet model is not bundled and can be downloaded by the app at runtime. Other WhisperKit model choices can also download model files at runtime. This source snapshot does not install, start, or run the app or any ASR model.
+The default backend runs Parakeet through FluidAudio. Choosing ElevenLabs Scribe Realtime sends audio to ElevenLabs. Optional speaker separation downloads FluidAudio models on first use. Its Parakeet model is not bundled and can be downloaded by the app at runtime. Other WhisperKit model choices can also download model files at runtime. This source snapshot does not install, start, or run the app or any ASR model.
 
 ## Included and excluded
 
 Included: app source, test sources without private fixture data, Swift package pins, app resources, the licensed Smart Turn and Silero VAD Core ML bundles, dependency notices, and synthetic overlay demos.
 
-Excluded: internal handoffs and engineering history, real-segment and private-audio evaluation probes, meeting/history data, recordings, model caches, the twelve WAV sound cues (their provenance is not established), local signing identities, and signed release artifacts. Procedural gesture feedback remains in source; the themed WAV cues are absent from this snapshot.
+Excluded: internal handoffs and engineering history, private evaluation recordings, meeting/history data, recordings, model caches, the twelve WAV sound cues (their provenance is not established), local signing identities, and signed release artifacts. Procedural gesture feedback remains in source; the themed WAV cues are absent from this snapshot.
 
-The only test removed from `AssistantMomentClassifierTests` was the opt-in Ollama evaluation that reads a private meeting-segment corpus. Audio/history-backed probe tests were also omitted. The remaining test sources are included but were not run while preparing this snapshot.
+The only test removed from `AssistantMomentClassifierTests` was the opt-in Ollama evaluation that reads a private meeting-segment corpus. Some opt-in probes remain, including [RealGlossaryTeachingProbe](Tests/WhisperTypeTests/RealGlossaryTeachingProbe.swift), which can read local history and use Ollama. The remaining test sources are included but were not run while preparing this snapshot.
 
 ## Credits and licensing
 

@@ -13,3 +13,9 @@ WhisperKit
 Copyright Argmax, Inc.
 Licensed under the MIT License.
 https://github.com/argmaxinc/WhisperKit
+
+Sparkle
+Copyright the Sparkle contributors. MIT license and additional notices in Notices/sparkle.txt.
+https://github.com/sparkle-project/Sparkle
+
+See the bundled Notices directory for all Swift dependency license texts.
