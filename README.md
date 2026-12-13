@@ -75,4 +75,6 @@ The only test removed from `AssistantMomentClassifierTests` was the opt-in Ollam
 - Smart Turn Core ML resource — BSD-2-Clause; see `Resources/SmartTurn/LICENSE` and `README.md` for its model source.
 - WhisperKit — MIT; Sparkle — MIT. Additional dependency notices are in `Notices/`.
 
-No standalone license for the tinyVoice project source was present in the input snapshot. Third-party notices apply only to their respective components; this README does not grant a license to the app's own source.
+## Authorship and rights
+
+Original project code by [Edwin Novak](https://github.com/edwin0912-00). Publication grants no additional license to reuse, modify or redistribute this work. Existing licenses, contributor rights and third-party notices remain in effect. See the [upstream notices](Notices/).
