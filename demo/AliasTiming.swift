@@ -5,8 +5,8 @@ import Foundation
         var glossary = TermFixer.defaultGlossary
         glossary.aliases["каравелу"] = "Caravela"
         let fixer = TermFixer(glossary: glossary)
-        let input = "Відкрий каравелу, а потім збережи документ."
-        let expected = "Відкрий Caravela, а потім збережи документ."
+        let input = "Ми тестували каравелу, а потім пішли пити каву."
+        let expected = "Ми тестували Caravela, а потім пішли пити каву."
         var ns = [UInt64]()
         for i in 0..<2064 {
             let start = DispatchTime.now().uptimeNanoseconds

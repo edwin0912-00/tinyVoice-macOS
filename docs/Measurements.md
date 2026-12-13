@@ -4,7 +4,7 @@
 
 Across 315 events, the median recognition interval was 249 ms, the correction interval was below 1 ms in 219 events, and the median paste interval was 97 ms. Intervals are truncated to integer milliseconds. Medians do not add. The [paste code](../Sources/WhisperType/TextPaster.swift) allows 50 ms for focus before posting. Failed deliveries are outside this sample. No personal logs or transcripts are included.
 
-**Glossary only.** An Apple M2 Max running macOS 26.7.3 processed one fixed sentence with the built-in glossary plus one alias. After 64 warmups, 2,000 calls to `fix` measured 52.958 µs median and 68.583 µs at the 95th percentile. This excludes speech recognition, disk writes, learning and pasting. It is a small warm benchmark.
+**Glossary only.** An Apple M2 Max running macOS 26.7.3 processed one fixed sentence with the built-in glossary plus one alias. After 64 warmups, 2,000 calls to `fix` measured 49 µs median and 54.083 µs at the 95th percentile. This excludes speech recognition, disk writes, learning and pasting. It is a small warm benchmark.
 
 Run from the tinyVoice repository root on macOS. The first example checks the edit and applies it in memory. The second times only the replacement.
 
@@ -17,7 +17,7 @@ swiftc -O -whole-module-optimization "$src/TermFixer.swift" demo/AliasTiming.swi
 "$out/time"
 ```
 
-The two Ukrainian inputs were selected from synthetic speech recognized by Parakeet v3 without glossary processing. They illustrate one correction, not an accuracy test. A separate temporary-file check saved the alias with the glossary writer, ignored a duplicate and reproduced the result after reload.
+The English and two Ukrainian inputs were selected from synthetic speech recognized by Parakeet v3 without glossary processing. They illustrate one correction, not an accuracy test. The replay illustrates the key presses and paste in a sample editor. It uses word timings from the audio, with pauses added to read the edits.
 
 ## Check the meeting handoff
 

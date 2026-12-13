@@ -1,12 +1,16 @@
 # tinyVoice
 
-Say a project name in Ukrainian. Spell it once in English. Next time you dictate, **Caravela** lands in the sentence with the comma still in place.
+Hold a key, dictate a sentence in English or Ukrainian and release to paste it into your note. Correct a name once and tinyVoice can use that spelling next time.
 
-[Watch the 24-second demo](demo/story.mp4) · [Run the example](docs/Measurements.md) · [Build for macOS](#build-a-local-app-bundle) · [Update status](docs/Distribution.md)
+[Watch the 21-second replay](demo/dictation.mp4) · [Run the example](docs/Measurements.md) · [Build for macOS](#build-a-local-app-bundle) · [Update status](docs/Distribution.md)
 
-![A corrected project name carries into a second dictation, then a meeting search finds the Friday handoff](demo/story.gif)
+![English dictation followed by two Ukrainian notes. The second note uses the spelling Caravela learned from the first.](demo/dictation.gif)
 
-*Animated replay of two selected Parakeet transcripts from synthetic speech and a sample meeting. The timing figures come from separate measurements.*
+*Silent replay using synthetic speech processed by Parakeet v3. The top line follows the spoken words. The illustrated note shows what gets pasted on release.*
+
+> **English** &nbsp; The first draft is ready, and I love the new cover.
+>
+> **Українська** &nbsp; Ми презентували Caravela на виставці у Львові.
 
 **Source build for macOS 14+.** There is no public installer yet. Automatic updates are inactive in this snapshot.
 
@@ -14,7 +18,7 @@ Say a project name in Ukrainian. Spell it once in English. Next time you dictate
 
 1. Select **Learning glossary**. Hold your dictation shortcut while speaking, then release it. FluidAudio runs Parakeet TDT v3 locally through Core ML.
 2. In the field where the text landed, change `каравелу` to `Caravela`. Press **⌃⌥F** (Learn from my fix). Accessibility permission lets tinyVoice read the edited field.
-3. Dictate a different sentence. The recognizer returned “Відкрий каравелу, а потім збережи документ.” The glossary produced **“Відкрий Caravela, а потім збережи документ.”**
+3. Dictate a different sentence. The recognizer returned “Ми тестували каравелу, а потім пішли пити каву.” The glossary produced **“Ми тестували Caravela, а потім пішли пити каву.”**
 
 [PasteCorrectionLearner](Sources/WhisperType/PasteCorrectionLearner.swift) compares the words before and after the edit. A single word can become one or two words. One explicit fix is enough. Background suggestions go through a separate review process.
 
@@ -26,7 +30,7 @@ Say a project name in Ukrainian. Spell it once in English. Next time you dictate
 | --- | ---: | ---: |
 | Key release to paste command, 62 clips up to 5 seconds | **242.5 ms** | 487 ms |
 | Same interval, all 315 matched dictations | 360 ms | 768 ms |
-| Glossary alone, 2,000 runs of the second sentence | **53 µs** | 68.6 µs |
+| Glossary alone, 2,000 runs of the second Ukrainian sentence | **49 µs** | 54.1 µs |
 
 The first two rows end when macOS receives the paste command. They do not measure when the destination draws the text or whether every word was correct. [Measurement method and runnable Swift examples](docs/Measurements.md).
 
