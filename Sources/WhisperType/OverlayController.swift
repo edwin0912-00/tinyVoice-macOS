@@ -111,7 +111,7 @@ enum OverlayGlow: String, CaseIterable {
     case beam
 
     static let storageKey = "overlay.glow.v1"
-    /// The owner's pick, 20 October: the seam, as in Tide Mark.
+    /// Default glow: the seam, as in Tide Mark.
     static let defaultGlow: OverlayGlow = .seam
 
     var label: String {
@@ -139,7 +139,7 @@ enum OverlayTexture: String, CaseIterable {
     case grain
 
     static let storageKey = "overlay.texture.v1"
-    /// The owner's pick, 20 October: no texture.
+    /// Default texture: none.
     static let defaultTexture: OverlayTexture = .none
 
     var label: String {

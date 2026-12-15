@@ -1,10 +1,10 @@
 import XCTest
 @testable import AEDWhisper
 
-/// 30 October, the owner's picks: the assistant lives under the notch as
-/// one line ("A - Стрічка"), it answers questions from the call, keeps the
-/// live summary and hints what to say, and a line stays until the
-/// conversation moves on. The ribbon is the default shape of the panel.
+/// The assistant lives under the notch as a single ribbon line: it answers
+/// questions from the call, keeps the live summary and hints what to say,
+/// and a line stays until the conversation moves on. The ribbon is the
+/// default layout of the panel.
 final class NotchRibbonTests: XCTestCase {
     private func row(_ kind: AssistantPanelRowKind, _ text: String, source: String = "") -> AssistantPanelRow {
         AssistantPanelRow(kind: kind, text: text, source: source, isGuess: false)
@@ -66,7 +66,7 @@ final class NotchRibbonTests: XCTestCase {
         XCTAssertEqual(off, .hidden)
     }
 
-    // MARK: - 31 October, the owner's three polish picks
+    // MARK: - Ribbon polish rules
 
     func testAGuessedAnswerEchoesTheQuestionAndIsMarked() throws {
         let rows = [

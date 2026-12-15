@@ -354,8 +354,8 @@ actor RollingSummary {
 
     /// Runs the model's answer through the same dash/preamble/reasoning
     /// cleanup every other model answer in this app already gets
-    /// (`ModelTextSanitizer.sanitize` - see `CLAUDE.md`, "only plain
-    /// hyphens" and "the sanitizer is input-aware"), then strips markdown
+    /// (`ModelTextSanitizer.sanitize`, keeping plain hyphens and stripping
+    /// unwanted model preambles), then strips markdown
     /// decoration the prompt already asked the model not to use. Asking is
     /// not enough on its own - `MeetingCoordinator.summaryPrompt` makes the
     /// same request and still calls the result "plain text out, same as the

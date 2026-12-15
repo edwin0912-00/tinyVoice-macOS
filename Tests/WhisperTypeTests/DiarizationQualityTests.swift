@@ -3,7 +3,7 @@ import FluidAudio
 @testable import AEDWhisper
 
 /// No audio anywhere in this file - every reference and hypothesis below is a
-/// hand-built literal, exactly what DECISIONS.md #29 asked for before any
+/// hand-built literal, exactly what the project decision log asked for before any
 /// number gets pinned: a test that holds a claim, not a probe against one
 /// person's recording. The probe that reads real files is
 /// `DiarizerFixtureProbeTests`, gated behind `TINYVOICE_PROBE=1`.

@@ -120,13 +120,11 @@ enum TranscriptionModel: String, CaseIterable {
 
     /// What each choice means for the person picking it, not the model
     /// catalogue's own name for itself - a menu of ten raw identifiers like
-    /// `whisper_large_v3_optimized` tells a dictation app's owner nothing
-    /// about which one to pick. The technical name stays in parentheses
-    /// because it is still the thing that identifies the choice (and lets
-    /// anyone matching this menu against release notes or a bug report find
-    /// the right line), it just no longer stands in for the whole sentence.
-    /// Grounded in `PROJECT.md`'s own one-line description of each model,
-    /// not invented here.
+    /// `whisper_large_v3_optimized` tells a user little about which one to
+    /// pick. The technical name stays in parentheses because it still
+    /// identifies the choice (and lets anyone matching this menu against
+    /// release notes or a bug report find the right line), rather than
+    /// standing in for the whole label.
     var label: String {
         switch self {
         case .parakeetTDTv3: return "Fast, on this Mac (Parakeet)"

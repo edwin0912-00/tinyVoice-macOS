@@ -1024,13 +1024,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         settingsWindowController?.refresh()
     }
 
-    /// The short menu, 20 October: the owner asked to shorten it, put it in
-    /// order and keep the main things. These five are what gets flipped
-    /// right before a dictation or during a call. Every other control stays
-    /// in Settings, drawn from the same builders (`dictationMenuItems()`,
-    /// `meetingMenuItems()`, `appearanceMenuItems()`), so nothing was lost,
-    /// only moved - one builder each, drawn wherever it is shown, the rule
-    /// the Menu section of CLAUDE.md keeps.
+    /// Short menu items shown directly in the status bar menu: these five are
+    /// what gets flipped right before a dictation or during a call. Every other
+    /// control stays in Settings, drawn from the same builders
+    /// (`dictationMenuItems()`, `meetingMenuItems()`, `appearanceMenuItems()`),
+    /// so nothing was lost, only moved - one builder each, drawn wherever it
+    /// is shown.
     func essentialMenuItems() -> [NSMenuItem] {
         [
             languageMenuItem(),
@@ -1758,9 +1757,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Polish reduced to the one thing worth flipping mid-thought: which
     /// rung is running right now. Which model backs a rung and the warm-up
-    /// button are maintenance - see `PROJECT.md`'s "choose once and forget" -
-    /// and live only in Settings now; this submenu is built from the exact
-    /// same `polishLevelItems()` Settings uses; it is thinner, not different.
+    /// button are infrequent setup options and live only in Settings now;
+    /// this submenu is built from the exact same `polishLevelItems()` Settings
+    /// uses; it is thinner, not different.
     func polishQuickFlipMenuItem() -> NSMenuItem {
         let polishMenu = NSMenu()
         for item in polishLevelItems() {

@@ -104,7 +104,7 @@ final class SettingsWindowControllerTests: XCTestCase {
     /// than against a literal like "1.2.0" - so this fails the moment
     /// `AboutWindowController` starts hardcoding a version instead of asking
     /// the bundle it was given, which is the drift this test exists to catch
-    /// at release time (see `CLAUDE.md`'s "Releasing a version").
+    /// when the bundle version is bumped for a release.
     func testAboutWindowReadsVersionAndBuildFromWhicheverBundleItIsGiven() {
         let bundle = Bundle(for: SettingsWindowControllerTests.self)
         let expectedShort = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
@@ -141,9 +141,9 @@ final class SettingsWindowControllerTests: XCTestCase {
         appDelegate.rebuildMenu()
         let menu = try XCTUnwrap(appDelegate.statusMenu)
         let top = menu.items.map(\.title)
-        // The short menu, 20 October (DECISIONS.md): actions, five
-        // essentials, housekeeping. Everything else lives in Settings only,
-        // built by the same builders, so nothing is lost - only moved.
+        // The short menu keeps actions, five essentials, and housekeeping.
+        // Everything else lives in Settings only, built by the same builders,
+        // so nothing is lost - only moved.
         for prefix in ["Language: ", "Polish: ", "Input device: ", "Assistant: "] {
             XCTAssertTrue(top.contains { $0.hasPrefix(prefix) }, "\(prefix) is an essential")
         }

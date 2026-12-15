@@ -2,9 +2,8 @@ import Foundation
 import XCTest
 @testable import AEDWhisper
 
-/// 31 October, the owner's pick "Постійна сесія Claude": the late polish
-/// keeps one Claude process between dictations instead of booting one per
-/// dictation (measured on 266: p50 6.8 s, 1 of 6 answers in time).
+/// Persistent Claude polish session: keeps one Claude process alive between
+/// dictations instead of booting one per dictation.
 final class ClaudePolishSessionTests: XCTestCase {
     private func fixture() throws -> (URL, String) {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("claude-polish-\(UUID())")

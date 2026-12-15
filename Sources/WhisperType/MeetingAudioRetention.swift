@@ -9,7 +9,7 @@ import Foundation
 /// wav chunks), while a meeting's digest is tens of KB.
 enum MeetingAudioRetentionSettings {
     static let key = "meeting.audioRetention.months.v1"
-    /// The owner's pick of 31 October: three months.
+    /// Default retention period: three months.
     static let defaultMonths = 3
     static let choices = [1, 2, 3]
 

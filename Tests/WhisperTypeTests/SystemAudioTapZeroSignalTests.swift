@@ -115,7 +115,7 @@ final class SystemAudioTapZeroSignalTests: XCTestCase {
 
     /// Never invented: before any run has actually stopped, there is
     /// nothing yet to report - the same "recorded or left nil" discipline
-    /// CLAUDE.md already states for `sttConfidence`/`diarizationConfidence`.
+    /// used for `sttConfidence` and `diarizationConfidence`.
     func testLastCaptureOutcomeIsNilBeforeAnyStop() {
         let tap = SystemAudioTap()
         XCTAssertNil(tap.lastCaptureOutcome)

@@ -1,9 +1,9 @@
 (function (global) {
   'use strict';
 
-  // Three entries since 20 October: the kept default, the owner's pick of
-  // the new three (Ember Line and Halo Breath are gone), and Elements, the
-  // glow-and-texture pair chosen in the Appearance settings.
+  // Three overlay styles: the default style, Tide Mark (Ember Line and
+  // Halo Breath were removed), and Elements, the glow-and-texture pair
+  // chosen in the Appearance settings.
   const STYLE_IDS = Object.freeze([
     'liquid_shadow',
     'tide_mark',
@@ -480,8 +480,8 @@
     return ISLAND.height + stageY(stage, depth);
   }
 
-  // Seam: Tide Mark's two bars of light, the owner's pick, hugging the
-  // body's lower edge wherever it is.
+  // Seam: Tide Mark's two bars of light hugging the body's lower edge
+  // wherever it is.
   function glowSeam(s, t, e) {
     const {ctx, w} = s;
     const half = 14 + e * (ISLAND.width / 2 + 90);
@@ -706,7 +706,7 @@
     switch (styleID) {
       case 'elements':
         // Elements without a chosen pair (the preview page, an old state):
-        // the owner's pick, the seam and no texture.
+        // defaults to the seam glow and no texture.
         drawGlowElement(stageState, 'seam', t, e);
         break;
       case 'tide_mark':

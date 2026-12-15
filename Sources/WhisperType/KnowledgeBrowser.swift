@@ -34,7 +34,7 @@ final class KnowledgeBrowser {
     /// The app's own knowledge base, opened at its default location -
     /// `~/Library/Application Support/AED Whisper/knowledge.sqlite`, the
     /// same "AED Whisper" directory `MeetingStore` and `SpeakerDirectory`
-    /// already use (CLAUDE.md: "the old name on purpose"). Never throws and
+    /// already use for compatibility. Never throws and
     /// never leaves the window it backs without something to show: if the
     /// database genuinely cannot be opened, `store` is simply `nil` and
     /// every read below comes back empty - indistinguishable from an empty

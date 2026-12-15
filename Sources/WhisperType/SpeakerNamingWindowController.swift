@@ -8,7 +8,7 @@ import AVFoundation
 /// is given a meeting), and the full cross-meeting voice directory ("Who is
 /// who", always shown) - the one place a profile is actually renamed or
 /// forgotten, because the name lives once, on the profile
-/// (`SpeakerDirectory`, and the invariant in `CLAUDE.md`).
+/// (`SpeakerDirectory`).
 ///
 /// Nothing here ever assigns a name on its own. Every write - assign to an
 /// existing person, create a new one, leave Unknown, rename - is the direct
@@ -160,8 +160,7 @@ final class SpeakerNamingWindowController: NSObject, LibrarySection {
         let content = buildContent()
         WindowChrome.install(content: content, in: panel)
 
-        // The audit's own worst finding
-        // (`loop/evidence/audit-design-20260904.md`, Surface 6): this
+        // Earlier layout measurements showed this
         // panel declared a 420pt minimum height against roughly 638pt the
         // "This meeting" and "Who is who" sections actually need stacked
         // together - the state right after a call, and the state this
@@ -413,10 +412,9 @@ final class SpeakerNamingWindowController: NSObject, LibrarySection {
     /// Sizes a column from real text at the token font the cell itself
     /// draws (`Font.body` - see `reviewCell(tableColumn:row:)`), not a
     /// number picked by eye. `fitting` should be the longest realistic
-    /// value for that column; the Suggestion column's is the audit's own
-    /// cited overflow case (`loop/evidence/audit-design-20260904.md`,
-    /// Surface 6): `"Volodymyr Ivanenko? (82%)"` at 12pt did not fit the
-    /// old fixed 150pt. `Spacing.s` pads the raw glyph measurement for the
+    /// value for that column; the Suggestion column uses a representative
+    /// long sample (`"Volodymyr Ivanenko? (82%)"` at 12pt, which overflowed
+    /// the old fixed 150pt). `Spacing.s` pads the raw glyph measurement for the
     /// cell's own internal margin, reusing the existing token rather than
     /// inventing a second number for it.
     private static func measuredColumnWidth(fitting text: String) -> CGFloat {

@@ -2,13 +2,10 @@ import XCTest
 import AppKit
 @testable import AEDWhisper
 
-/// The pass that carried `DesignTokens` (see that file's own doc comment,
-/// and `DesignTokensTests`, which already applied it to
-/// `LiveMeetingWindowController.swift`/`AssistantPanelView.swift`) onto the
-/// two surfaces a design audit (`loop/evidence/audit-design-20260904.md`,
-/// "Surface 2" and "Surface 3") named next: Settings and Library. Three
-/// things are proven here, matching that audit's own named defects on each
-/// file:
+/// Verifies `DesignTokens` adoption (see that file's own doc comment,
+/// and `DesignTokensTests`, which already applies it to
+/// `LiveMeetingWindowController.swift`/`AssistantPanelView.swift`) across
+/// Settings and Library. Three invariants are proven here:
 ///
 /// 1. Neither owned file has a hardcoded `systemFont(ofSize:` numeric
 ///    literal or a raw `calibratedRed:` colour left in it - the exact

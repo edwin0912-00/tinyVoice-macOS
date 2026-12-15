@@ -4,9 +4,8 @@ import Foundation
 /// to put a name to a voice, and nothing more.
 ///
 /// Built only from the system lane. The mic lane is `You` by definition
-/// (see `MeetingCoordinator.buildMicSegments` and the invariant in
-/// `CLAUDE.md`) - there is no one to identify there, so it never appears in
-/// this list.
+/// (see `MeetingCoordinator.buildMicSegments`) - there is no one to
+/// identify there, so it never appears in this list.
 struct SpeakerReviewRow: Equatable {
     /// The diarizer's own label for this voice within this one meeting -
     /// "Speaker 1", "Speaker 2" and so on (`MeetingDiarizer.label`). It means
@@ -205,9 +204,8 @@ enum SpeakerAssignment {
     }
 
     /// Changes a person's name in the one place it lives: the profile. No
-    /// segment file is touched - segments store a profile id, never a name,
-    /// precisely so this never has to rewrite them (see the invariant in
-    /// `CLAUDE.md`, "A segment stores a profile id, never a name").
+    /// segment file is touched - segments store a profile id rather than a
+    /// display name so renaming never has to rewrite historical segments.
     static func rename(profileID: String, to name: String, directory: inout SpeakerDirectory) {
         directory.name(profileID, to: name)
     }

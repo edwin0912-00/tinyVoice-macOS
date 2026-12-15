@@ -2,8 +2,8 @@ import XCTest
 import AppKit
 @testable import AEDWhisper
 
-/// `SpeakerNamingWindowController`'s own DesignTokens contract - the
-/// audit's Surface 6 (`loop/evidence/audit-design-20260904.md`): a fixed
+/// `SpeakerNamingWindowController`'s own DesignTokens contract, addressing
+/// earlier layout issues: a fixed
 /// 150pt Suggestion column that clips text like
 /// `"Volodymyr Ivanenko? (82%)"` at 12pt, two different row heights (26
 /// and 30) in one window against a third, 44, in

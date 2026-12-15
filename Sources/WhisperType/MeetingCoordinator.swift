@@ -957,11 +957,10 @@ final class MeetingCoordinator {
     /// chunk is *sent*: on a speakerphone call the guest's own sentence
     /// leaks out of the speakers and back into this Mac's microphone, and
     /// without a check it lands here labelled "You" too - see
-    /// `Self.isTextEcho`/`Self.audioEchoCorrelates` and HANDOFF.md D-3/D-13.
-    /// Neither check diarizes this lane or looks at the two lanes' audio
-    /// together - see CLAUDE.md, "The two lanes are never mixed" - each
-    /// runs on its own lane's audio and only compares already-produced
-    /// text or independent correlation numbers.
+    /// `Self.isTextEcho`/`Self.audioEchoCorrelates`. Neither check diarizes
+    /// this lane or mixes the two lanes' audio together - each runs on its
+    /// own lane's audio and only compares already-produced text or
+    /// independent correlation numbers.
     ///
     /// `echoAgainst` is the system lane's own segments for this meeting,
     /// already built by the caller (`finishIfReady` builds the system lane

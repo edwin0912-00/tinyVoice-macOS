@@ -365,9 +365,9 @@ final class UnifiedSearch {
     /// does (`KnowledgeDocument.extractedAt`, when it was ingested).
     /// `KnowledgeStore` exposes no direct "chunk by id" lookup, so this
     /// walks every document's chunks once to find the one that owns
-    /// `chunkID` - acceptable for the personal-scale corpus this app is
-    /// built for (see `CLAUDE.md`), and only run for the handful of chunk
-    /// hits a search actually returns, not for every chunk in the store.
+    /// `chunkID` - acceptable for a personal-scale local corpus, and only run
+    /// for the handful of chunk hits a search actually returns, not for every
+    /// chunk in the store.
     private func chunkDocument(for chunkID: String) -> Date? {
         guard let knowledgeStore else { return nil }
         guard let documents = try? knowledgeStore.allDocuments() else { return nil }

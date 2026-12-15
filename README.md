@@ -68,6 +68,8 @@ From a checkout with the Xcode command line tools installed, run
 
 The script resolves Swift dependencies, builds the executable and seals `dist/tinyVoice.app` with an ad hoc signature. Choose a new output path if the destination exists. It does not launch or install the app. Speech models download separately. The app shares its identifier and storage with earlier versions, so test in a separate macOS account if you have an existing library.
 
+[Package.swift](Package.swift) defines the `AEDWhisper` executable target (113 Swift files under `Sources/WhisperType`) and the `AEDWhisperTests` target (178 test files with 1,385 `func test*` tests under `Tests/WhisperTypeTests`). Run the test suite with `swift test`; it was not run while preparing this snapshot.
+
 [What passed in the isolated packaging and Sparkle tests](docs/Distribution.md) · [Overlay animation](demo/overlay-runtime.gif) · [Style comparison](demo/overlay-styles.gif)
 
 ## Run the overlay demos
@@ -93,7 +95,7 @@ Included: app source, test sources without private fixture data, Swift package p
 
 Excluded: internal handoffs and engineering history, private evaluation recordings, meeting/history data, recordings, model caches, the twelve WAV sound cues (their provenance is not established), local signing identities, and signed release artifacts. Procedural gesture feedback remains in source; the themed WAV cues are absent from this snapshot.
 
-The only test removed from `AssistantMomentClassifierTests` was the opt-in Ollama evaluation that reads a private meeting-segment corpus. Some opt-in probes remain, including [RealGlossaryTeachingProbe](Tests/WhisperTypeTests/RealGlossaryTeachingProbe.swift), which can read local history and use Ollama. The remaining test sources are included but were not run while preparing this snapshot.
+The only test removed from `AssistantMomentClassifierTests` was the opt-in Ollama evaluation that reads a private meeting-segment corpus. Opt-in probes gated behind `TINYVOICE_PROBE=1` remain and are skipped by default (`XCTSkip`), including [RealGlossaryTeachingProbe](Tests/WhisperTypeTests/RealGlossaryTeachingProbe.swift) (which can read local history and use Ollama) and [CaptureEvidenceProbeTests](Tests/WhisperTypeTests/CaptureEvidenceProbeTests.swift) (which records 3-second microphone and system-audio samples). The remaining test sources are included but were not run while preparing this snapshot.
 
 ## Credits and licensing
 

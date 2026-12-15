@@ -47,9 +47,9 @@ final class MeetingBrowser {
     /// manifest's chunks that actually carry the segment's own lane, each
     /// contributing the meeting-relative window
     /// `[chunk.startedAt - session.startedAt, chunk.endedAt - session.startedAt)`
-    /// computed from that chunk's own `startedAt`/`endedAt` - the one clock
-    /// both lanes share (CLAUDE.md: "one chunk, one clock") - and returns the
-    /// chunk whose window contains `startMs`, plus how far into that window
+    /// computed from that chunk's own `startedAt`/`endedAt` - the shared
+    /// per-chunk clock across both lanes - and returns the chunk whose
+    /// window contains `startMs`, plus how far into that window
     /// the segment starts.
     ///
     /// A segment sitting exactly on a boundary - `startMs` equal to one

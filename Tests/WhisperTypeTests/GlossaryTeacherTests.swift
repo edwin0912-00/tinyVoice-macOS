@@ -294,9 +294,8 @@ final class GlossaryTeacherTests: XCTestCase {
             for: [.init(word: "сідбенс", count: 3, examples: ["сідбенс вигадав звук"])],
             knownTerms: ["Whisper"]
         )
-        // The dash here is a plain hyphen on purpose. CLAUDE.md names prompts
-        // among the places an em dash may not appear, alongside the glossary,
-        // model output and learned rules - and this string is a prompt. The
+        // The dash here is a plain hyphen on purpose: prompts, glossary
+        // entries, model output, and learned rules forbid em dashes. The
         // assertion's intent is unchanged: the prompt still has to carry the
         // word and its count.
         XCTAssertTrue(text.contains("сідбенс - heard 3×"))

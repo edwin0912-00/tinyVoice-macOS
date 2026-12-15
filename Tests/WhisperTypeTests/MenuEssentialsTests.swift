@@ -2,7 +2,7 @@ import XCTest
 import AppKit
 @testable import AEDWhisper
 
-/// The short menu, 20 October (DECISIONS.md): three actions, five essentials,
+/// The short menu: three actions, five essentials,
 /// housekeeping - in that order, with no section headers and no control
 /// shown twice. Everything else lives in Settings, built by the same
 /// builders. Before this the idle menu had 38 rows.

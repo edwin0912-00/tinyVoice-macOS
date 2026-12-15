@@ -229,9 +229,8 @@ struct ClaimExtraction {
 
     /// Short, common words that would otherwise pollute `subjectKey` with
     /// false overlap - not an exhaustive stopword list, just the ones that
-    /// showed up in manual samples of real dictation across the languages
-    /// this app already treats as first-class (see `LanguageProfile` in
-    /// `CLAUDE.md`). Missing one only ever makes the "same subject" signal
+    /// showed up in manual samples across the primary dictation languages
+    /// (`LanguageProfile`). Missing one only ever makes the "same subject" signal
     /// slightly noisier, never wrong in the unsafe direction, because a
     /// stray shared stopword still needs `minimumSharedSubjectWords` of
     /// them to matter.

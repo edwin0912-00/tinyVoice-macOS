@@ -39,13 +39,10 @@ enum MeetingBrainSettings {
     }
 
     static func choice(defaults: UserDefaults = .standard) -> Choice {
-        // Local, unless the owner says otherwise. `race` was the default for
-        // one day; it sends the meeting's text to `claude -p` and `codex exec`,
-        // which are cloud calls, and the owner's standing rule - written in
-        // CLAUDE.md as "Nothing paid, nothing remote. No cloud call is added
-        // without the user asking for it" - forbids that as a default. The
-        // choice stays in the menu; only what happens when nobody chose has
-        // changed. Found by the audit of 4 September.
+        // Local by default, unless explicitly configured otherwise. `race`
+        // sends meeting text to `claude -p` and `codex exec` (external calls)
+        // and is never used unless the user explicitly selects it. The choice
+        // stays in Settings; the fallback when unset is always local Ollama.
         guard let raw = defaults.string(forKey: key), let c = Choice(rawValue: raw) else { return .ollama }
         return c
     }

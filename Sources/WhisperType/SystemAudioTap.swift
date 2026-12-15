@@ -172,9 +172,8 @@ final class SystemAudioTap {
     private(set) var tapDestroyCount = 0
     /// What the most recent finished run actually produced - see
     /// `CaptureOutcome`'s own doc comment. `nil` until `stop()` has run at
-    /// least once; never invented, same as every other "recorded or left
-    /// nil" fact in this codebase (see `CLAUDE.md`, "Confidence is recorded
-    /// or left nil, never invented" - the same principle applied here).
+    /// least once; never invented, following the app-wide rule that
+    /// measured metadata is recorded or left `nil`.
     private var lastOutcome: CaptureOutcome?
 
     // Also guarded by `lock` - see `onBuffer` below.

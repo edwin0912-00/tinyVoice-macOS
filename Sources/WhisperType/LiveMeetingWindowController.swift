@@ -60,10 +60,10 @@ struct MeetingConsentState: Equatable {
         }
     }
 
-    /// The mic is always on the instant a meeting is recording at all - see
-    /// CLAUDE.md, "the microphone is the user, by definition" - so this is
-    /// the one state a caller reaches for the common case, probing only
-    /// for whether the system lane is also live right now.
+    /// The mic is always active when a meeting is recording (the microphone
+    /// lane always represents the user), so this is the state a caller
+    /// reaches for in the common case, probing only whether the system lane
+    /// is also live right now.
     static func current(recording: Bool) -> MeetingConsentState {
         guard recording else {
             return MeetingConsentState(microphoneActive: false, systemAudioActive: false)

@@ -239,8 +239,8 @@ struct TaskExtraction {
     }()
 
     /// Weekday names this type recognises, in English, Ukrainian and
-    /// Russian - the languages `LanguageProfile` already treats as
-    /// first-class (see `CLAUDE.md`). Not exhaustive: Ukrainian and Russian
+    /// Russian - the languages `LanguageProfile` handles directly. Not
+    /// exhaustive: Ukrainian and Russian
     /// inflect a weekday differently depending on the preposition ("у
     /// пʼятницю" vs "до пʼятниці"), and only the forms actually seen in
     /// manual samples are listed here. Missing a form only ever costs a

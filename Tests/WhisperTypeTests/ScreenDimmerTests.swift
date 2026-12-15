@@ -3,11 +3,10 @@ import AppKit
 @testable import AEDWhisper
 
 /// `ScreenDimmer` covering every screen, not just the one under the
-/// cursor - `loop/evidence/audit-function-20260904.md`, finding 4: `dim()`
-/// used to call `activeScreen()` and create exactly one `NSWindow`, so on
-/// any multi-display Mac every screen but the one under the mouse stayed
-/// fully lit during dictation, the opposite of PROJECT.md's own
-/// documented "dims ALL screens". `screenFrames` is injected (see
+/// cursor: `dim()` previously called `activeScreen()` and created only one
+/// `NSWindow`, so on a multi-display Mac every screen except the one under
+/// the mouse stayed fully lit during dictation instead of dimming all
+/// screens. `screenFrames` is injected (see
 /// `ScreenDimmer.swift`'s own doc comment on that property, and why it is
 /// frames rather than `NSScreen` instances - `NSScreen` has no public
 /// initializer a test could use) so these tests can simulate 1 and 3

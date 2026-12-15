@@ -2,8 +2,8 @@ import AppKit
 
 /// The app's single named vocabulary for colour, type, spacing and shape.
 ///
-/// A design audit of `Sources/WhisperType` (see `loop/inputs/decisions.md`
-/// entry 82 and the audit report this file implements) found no shared
+/// A design audit of `Sources/WhisperType` (the audit this file
+/// implements) found no shared
 /// style, theme, metrics or design-token type anywhere for window-level UI:
 /// 10 hardcoded chromatic colour literals (three of them separately-tuned
 /// "You" violets for the identical concept, declared independently in three
@@ -12,8 +12,8 @@ import AppKit
 /// its own subset on its own.
 ///
 /// Every constant below is read from a value that already existed -
-/// `NotchAssistantPanel.swift` (the one surface the owner approved, 3
-/// September, "так, і все", `loop/inputs/decisions.md` entry 82) wherever it
+/// `NotchAssistantPanel.swift` (the one surface whose design was already
+/// approved) wherever it
 /// already set one, and a value two or more files had already,
 /// independently, converged on wherever the notch is silent (it is a
 /// dark-only overlay by design and was never meant to answer what a plain

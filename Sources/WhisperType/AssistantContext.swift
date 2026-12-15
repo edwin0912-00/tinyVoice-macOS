@@ -111,9 +111,8 @@ import Foundation
 struct AssistantContext: Equatable {
 
     /// A recent segment of the conversation - straight off `MeetingSegment`,
-    /// never resolved to a `Person`: `CLAUDE.md`'s own rule is that a
-    /// segment stores a speaker id, never a name, and this file has no
-    /// reason to do what that rule was written to prevent.
+    /// never resolved to a `Person`: segments store a speaker id rather than
+    /// a display name so speaker renames do not rewrite stored segments.
     struct SegmentItem: Equatable {
         let meetingID: String
         let segmentID: String

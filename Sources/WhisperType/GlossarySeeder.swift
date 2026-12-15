@@ -8,8 +8,8 @@ import Foundation
 /// is already sitting on disk: 475+ raw dictations that have never been run
 /// through the full model, a `SpeakerDirectory` full of named voices, and a
 /// `KnowledgeStore` full of named documents and claims. This type reads all
-/// three, in one pass, and writes what it found to `loop/evidence/` for a
-/// person to read - never to the live glossary
+/// three, in one pass, and writes what it found to `evidenceDirectory` for
+/// review - never to the live glossary
 /// (`~/Library/Application Support/WhisperType/glossary.json`). Promoting a
 /// row from the review file into that glossary is `GlossaryTeacher
 /// .writeGlossary`'s job, on a person's decision, not this type's.

@@ -1,7 +1,7 @@
 import FluidAudio
 import Foundation
 
-/// The measurement DECISIONS.md #26-31 found missing: not a fix to the
+/// The measurement an earlier diarization review found missing: not a fix to the
 /// diarizer, a way to say whether one is working at all.
 ///
 /// The project's one diarization number, for months, was a speech ratio - the
@@ -136,7 +136,7 @@ struct SpeakerCountObservation: Equatable {
 /// that produced it named: DER's optimal mapping presumes the two label sets
 /// are even the same size before it goes looking for how they correspond,
 /// and count confusion is the check for whether that presumption is
-/// reasonable at all. DECISIONS.md #26 - one speaker returned for three or
+/// reasonable at all. That review's finding - one speaker returned for three or
 /// more real ones - is a count-confusion finding; it needed no DER to be
 /// damning.
 struct SpeakerCountConfusion {
@@ -168,7 +168,7 @@ struct SpeakerCountConfusion {
     var exactMatchRate: Double { total > 0 ? Double(exactMatches) / Double(total) : 0 }
 
     /// Reported fewer speakers than are actually there - collapsed voices,
-    /// the failure mode DECISIONS.md #26 measured on real multi-person
+    /// the failure mode the earlier review measured on real multi-person
     /// audio.
     var underCounted: [SpeakerCountObservation] {
         observations.filter { $0.predictedCount < $0.trueCount }
@@ -233,15 +233,15 @@ enum DiarizationQuality {
 /// Rich Transcription evaluations - the benchmark series DER was defined
 /// for - are where "commercial systems reach the high single digits" comes
 /// from. A DER at or above 50% means the hypothesis is, on average, as wrong
-/// as it is right: DECISIONS.md's "Diarization: measured, and found broken"
-/// section is exactly this shape of failure, one speaker returned for three
+/// as it is right: the earlier review ("Diarization: measured, and found
+/// broken") is exactly this shape of failure, one speaker returned for three
 /// or more real ones, which is what a DER near 100% looks like before anyone
 /// runs the number.
 ///
 /// The 25% and 50% breakpoints below are a reading aid drawn from that
 /// published range, not a threshold this codebase has validated against its
 /// own diarizer - a choice about where to draw the line, not a measurement.
-/// DECISIONS.md #29 is explicit that no number is pinned here yet: "no
+/// The project decision log is explicit that no number is pinned here yet: "no
 /// number is pinned on one file" applies as much to a DER pass/fail bar as
 /// it did to `warmStartFb`.
 enum DiarizationQualityBand: String, CustomStringConvertible {

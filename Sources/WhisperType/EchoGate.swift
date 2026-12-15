@@ -3,8 +3,8 @@ import Foundation
 /// A correlation gate: the second line of defence against a laptop's
 /// built-in speakers leaking the other party's voice back into the
 /// built-in microphone, where it lands in the mic lane and gets attributed
-/// to "You" (see CLAUDE.md, "The two lanes are never mixed" - that rule is
-/// what makes the leak a labelling bug and not just noise).
+/// to "You" (the mic and system lanes are kept strictly separate, so echo
+/// leak becomes a mislabelling bug rather than just noise).
 ///
 /// tinyVoice runs no acoustic echo canceller at all today. This is not one
 /// either, and it does not pretend to be: it is the idea behind

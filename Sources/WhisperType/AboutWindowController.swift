@@ -3,9 +3,9 @@ import AppKit
 /// tinyVoice's About window. No marketing, because there is nothing to sell -
 /// this is a statement of fact for someone wondering what they installed:
 /// which build this is, where its data lives, and that none of it leaves the
-/// machine. See `CLAUDE.md`'s "Non-negotiables", "Nothing paid, nothing
-/// remote" - this window is the one place that promise is written down for a
-/// person rather than assumed from behaviour.
+/// machine. Under the app's local-only design (nothing paid, nothing remote),
+/// this window is the one place that guarantee is written down for a person
+/// rather than assumed from behaviour.
 final class AboutWindowController: NSWindowController {
 
     convenience init() {
@@ -48,9 +48,8 @@ final class AboutWindowController: NSWindowController {
     }
 
     /// "1.2.0 (42)" - read fresh from the bundle each call, never cached and
-    /// never hand-typed, so a release that bumps `Info.plist` (see
-    /// `CLAUDE.md`'s "Releasing a version") can never leave this window
-    /// naming the wrong build.
+    /// never hand-typed, so a release that bumps `Info.plist` can never leave
+    /// this window naming the wrong build.
     static func versionLine(bundle: Bundle = .main) -> String {
         "Version \(shortVersion(bundle: bundle)) (\(buildNumber(bundle: bundle)))"
     }

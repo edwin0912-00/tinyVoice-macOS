@@ -172,8 +172,8 @@ final class MeetingExport {
     /// this exporter makes to the input: a zero-length or negative-length
     /// segment (`endMs <= startMs`) is **clamped** to a minimal 1 ms cue
     /// rather than dropped or merged. Dropping would silently lose whatever
-    /// was actually said in that segment - the transcript is the source of
-    /// truth (CLAUDE.md) - and merging would fold two distinct segment ids
+    /// was actually said in that segment - the stored transcript is the
+    /// source of truth - and merging would fold two distinct segment ids
     /// into one cue with no clean way to represent that in SRT/VTT. Clamping
     /// keeps every segment visible as its own cue with a valid, positive
     /// duration.

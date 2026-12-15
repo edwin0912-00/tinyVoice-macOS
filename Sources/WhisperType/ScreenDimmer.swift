@@ -8,12 +8,10 @@ class ScreenDimmer {
     /// initializer a test could use to fabricate one (`NSScreen()` - the
     /// bare `NSObject` init - typechecks but crashes the moment any
     /// property on it is read; confirmed by actually running it). Defaults
-    /// to the live monitor list's own frames. PROJECT.md documents "dims
-    /// ALL screens", but `dim()` used to call only `activeScreen()`
-    /// (below) - the one screen under the cursor - and create exactly one
-    /// `NSWindow` (`loop/evidence/audit-function-20260904.md`, finding 4:
-    /// on any multi-display Mac every other screen stayed fully lit during
-    /// dictation, the opposite of the documented behaviour).
+    /// to the live monitor list's own frames. `dim()` is intended to dim
+    /// all screens rather than only calling `activeScreen()` (below) to
+    /// create one `NSWindow` under the cursor, which previously left every
+    /// other display fully lit during dictation.
     var screenFrames: () -> [CGRect] = { NSScreen.screens.map(\.frame) }
 
     private var overlayWindows: [NSWindow] = []

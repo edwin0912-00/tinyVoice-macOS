@@ -2,27 +2,22 @@ import AVFoundation
 import XCTest
 @testable import AEDWhisper
 
-/// Produces the two files `scripts/gates/check-capture.sh` measures:
-/// `loop/evidence/capture-mic.wav` (3s from the default microphone, via
-/// `AudioRecorder`) and `loop/evidence/capture-system.wav` (3s from system
-/// audio, via `SystemAudioTap`). The gate used to pass a run whose own
-/// capture call had already torn its audio session down - two files that
-/// existed and were long enough, but neither was ever proven to hold real
-/// signal. This is how a person produces real evidence for that gate with
-/// one command, instead of hand-wiring a capture:
+/// Opt-in audio capture probe that writes two sample WAV files into
+/// `evidenceDirectory`: `capture-mic.wav` (3s from the default microphone,
+/// via `AudioRecorder`) and `capture-system.wav` (3s from system audio,
+/// via `SystemAudioTap`), instead of hand-wiring a capture:
 ///
 ///   TINYVOICE_PROBE=1 swift test -Xcc -fmodules-cache-path=/tmp/aed-modules \
 ///     --filter CaptureEvidenceProbeTests
 ///
-/// Deliberately does not assert on peak amplitude itself - that assertion
-/// belongs to `check-capture.sh`, which is the thing this test's whole
-/// purpose is to hand real files to. Run it, then run the gate.
+/// Deliberately does not assert on peak amplitude itself; external capture
+/// verification inspects the generated WAV files afterwards.
 final class CaptureEvidenceProbeTests: XCTestCase {
 
     private var evidenceDirectory: URL {
         // #filePath is .../Tests/WhisperTypeTests/CaptureEvidenceProbeTests.swift,
-        // so climbing two levels lands on the repo root, matching how the
-        // gate itself locates loop/evidence relative to its own location.
+        // so climbing three levels lands on the repository root for the
+        // output folder below.
         URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
             .deletingLastPathComponent()

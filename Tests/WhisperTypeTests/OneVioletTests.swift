@@ -13,8 +13,7 @@ import XCTest
 ///   the literal itself must be spelled exactly once in the whole
 ///   codebase, at its own token declaration.
 /// - B. Dead code: `OverlayTransitionCurve` and
-///   `OverlayMath.interpolatedTransition(progress:curve:)`
-///   (`loop/evidence/audit-function-20260904.md`, finding 6) had zero
+///   `OverlayMath.interpolatedTransition(progress:curve:)` had zero
 ///   references anywhere outside their own declarations. Deleted rather
 ///   than wired up, so both identifiers should now be entirely absent.
 final class OneVioletTests: XCTestCase {

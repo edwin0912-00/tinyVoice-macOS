@@ -13,10 +13,10 @@ import AVFoundation
 /// proving a genuinely different mic line survives both checks unharmed.
 ///
 /// Neither check diarizes the mic lane or mixes the two lanes' audio
-/// together - see CLAUDE.md, "The two lanes are never mixed" and "The
-/// microphone is the user, by definition" - `audioEchoCorrelates` runs
-/// `EchoGate` exactly the way a realtime caller would, one lane pushed as
-/// the far end and the other swept against it, never summed.
+/// together (the two lanes stay strictly separate, and the mic lane
+/// always represents the user) - `audioEchoCorrelates` runs `EchoGate`
+/// exactly the way a realtime caller would, one lane pushed as the far end
+/// and the other swept against it, never summed.
 @MainActor
 final class MeetingCoordinatorEchoGateTests: XCTestCase {
 

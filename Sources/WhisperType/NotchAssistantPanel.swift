@@ -50,12 +50,10 @@ enum NotchAssistantPanelSettings {
 
 /// How the panel under the notch is drawn.
 enum NotchPanelLayout: String {
-    /// Two transcript lanes with anchored callouts; the shape until 30 October.
+    /// Two transcript lanes with anchored callouts (legacy layout).
     case lanes
     /// One line in the notch's own strip, no frame: an answer, a hint or the
-    /// live summary, with a muted second line. The owner's pick of
-    /// 30 October ("A - Стрічка"), from
-    /// `loop/evidence/notch-assistant-20261030/notch-assistant-mockups.png`.
+    /// live summary, with a muted second line (default ribbon layout).
     case ribbon
 }
 
@@ -501,7 +499,7 @@ final class NotchAssistantPanelController {
         case changed(previous: String)
 
         static func diff(previous: [NotchTranscriptRow], current: [NotchTranscriptRow]) -> [RowChange] {
-            // ponytail: the scan is bounded by the four-row lane cap; map IDs if that cap grows.
+            // The scan is bounded by the four-row lane cap; map IDs if that cap grows.
             current.map { row in
                 guard let segmentID = row.segmentID,
                       let previousRow = previous.first(where: { $0.segmentID == segmentID }) else {

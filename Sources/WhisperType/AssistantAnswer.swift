@@ -79,9 +79,8 @@ import Foundation
 /// function the dictation path already runs every model answer through -
 /// before a single line of it is split into statements. `sanitize` runs
 /// `normalizeDashes` first, so no em dash from the model can survive into
-/// any `AssistantAnswer` this file produces; see `CLAUDE.md`, "only plain
-/// hyphens", the same non-negotiable this file inherits rather than
-/// re-litigates.
+/// any `AssistantAnswer` this file produces - preserving the app-wide
+/// plain-hyphen invariant.
 ///
 /// ## The answer is in a language somebody actually spoke
 ///
@@ -239,8 +238,7 @@ struct AssistantAnswerBuilder {
     ///     timer rather than trusted to the model's own internal timeout -
     ///     see this file's doc comment, "A bad model answer produces no
     ///     answer, with a reason". 45s - a choice, not a measurement: long
-    ///     enough for the full correction tier's measured cold start
-    ///     (`CLAUDE.md`'s correction-tiers table: 7.3s) plus a
+    ///     enough for the full correction tier's cold start (~7.3s) plus a
     ///     meeting-sized prompt, short enough that a person who just asked
     ///     a question is not left staring at nothing for a minute.
     init(
